@@ -258,6 +258,23 @@ const FIXES = [
       return [`${added} especies registradas en ${users} cuentas`];
     },
   },
+  {
+    // Compensación única por las interrupciones del servicio: 10 Tickets Gacha a cada cuenta de jugador (no a los NPC).
+    // Se aplica una sola vez (state.fixes) y las cuentas creadas después no la reciben.
+    id: 'compensacion-tickets-2026-12-02',
+    apply() {
+      let users = 0;
+      for (const u of Object.values(db.data.users)) {
+        if (u.npc) continue;
+        u.items ||= {};
+        u.items.ticket = (u.items.ticket || 0) + 10;
+        users++;
+      }
+      db.data.adminLog ||= [];
+      db.data.adminLog.push({ at: Date.now(), by: 'sistema', action: 'fix', target: 'todos', detail: `Compensación: +10 Tickets Gacha a ${users} cuentas` });
+      return [`+10 Tickets Gacha a ${users} cuentas`];
+    },
+  },
 ];
 
 // Copia de seguridad y después las correcciones pendientes.
