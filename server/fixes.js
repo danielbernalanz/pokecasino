@@ -275,6 +275,25 @@ const FIXES = [
       return [`+10 Tickets Gacha a ${users} cuentas`];
     },
   },
+  {
+    // Regreso tras la caída: 2 Huevos misteriosos a cada cuenta de jugador (no NPC) y una semana de
+    // Misiones ×2 y duelos sin comisión (evento «regreso»). Se aplica una sola vez.
+    id: 'regreso-2026-12-10',
+    apply() {
+      let users = 0;
+      for (const u of Object.values(db.data.users)) {
+        if (u.npc) continue;
+        u.items ||= {};
+        u.items['mystery-egg'] = (u.items['mystery-egg'] || 0) + 2;
+        users++;
+      }
+      const until = Date.now() + 7 * 864e5;
+      (db.data.state.events ||= {}).regreso = until;
+      db.data.adminLog ||= [];
+      db.data.adminLog.push({ at: Date.now(), by: 'sistema', action: 'fix', target: 'todos', detail: `Regreso: +2 Huevos misteriosos a ${users} cuentas · Semana de regreso hasta ${new Date(until).toISOString()}` });
+      return [`+2 Huevos misteriosos a ${users} cuentas`, 'Semana de regreso 7 días'];
+    },
+  },
 ];
 
 // Copia de seguridad y después las correcciones pendientes.

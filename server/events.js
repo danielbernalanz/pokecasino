@@ -10,6 +10,8 @@ const EVENTS = {
   market: { icon: '🏪', name: 'Viernes de Mercado', desc: 'Sin impuesto de venta y comisión de anuncio a la mitad.' },
   shiny: { icon: '✨', name: 'Fin de semana Variocolor', desc: 'El doble de probabilidad de variocolor en el Gacha.' },
   buddy: { icon: '🤝', name: 'Fin de semana del Compañero', desc: 'El tope diario del bonus de compañero se duplica y el bonus crece un 25 %.' },
+  // Lo lanza la corrección de diciembre (server/fixes.js): 7 días de Misiones ×2 y duelos sin comisión.
+  regreso: { icon: '💛', name: 'Semana de regreso', desc: 'Misiones con doble de monedas y duelos sin comisión durante toda la semana.' },
 };
 // 0 = domingo … 6 = sábado
 const WEEK = { 0: ['shiny', 'buddy'], 1: ['duels'], 3: ['missions'], 5: ['market'], 6: ['shiny', 'buddy'] };
@@ -48,7 +50,8 @@ function active(now = Date.now()) {
   }
   return [...out.values()];
 }
-const has = (id) => active().some((e) => e.id === id);
+// «regreso» incluye las dos ventajas de Misiones y Duelos mientras dure.
+const has = (id) => active().some((e) => e.id === id || (e.id === 'regreso' && (id === 'missions' || id === 'duels')));
 
 // Próximo evento programado (para anunciarlo en el Vestíbulo).
 function next(now = Date.now()) {
