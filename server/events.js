@@ -12,6 +12,8 @@ const EVENTS = {
   buddy: { icon: '🤝', name: 'Fin de semana del Compañero', desc: 'El tope diario del bonus de compañero se duplica y el bonus crece un 25 %.' },
   // Lo lanza la corrección de diciembre (server/fixes.js): 7 días de Misiones ×2 y duelos sin comisión.
   regreso: { icon: '💛', name: 'Semana de regreso', desc: 'Misiones con doble de monedas y duelos sin comisión durante toda la semana.' },
+  // Temporal: lo lanza la corrección de Año Nuevo (server/fixes.js) hasta el 7 de enero a las 00:00 (hora de España).
+  nuevoano: { icon: '🎆', name: 'Año Nuevo', desc: 'El doble de probabilidad de variocolor en el Gacha y en las capturas, y sin impuesto de venta en el Mercado, hasta el 6 de enero.' },
 };
 // 0 = domingo … 6 = sábado
 const WEEK = { 0: ['shiny', 'buddy'], 1: ['duels'], 3: ['missions'], 5: ['market'], 6: ['shiny', 'buddy'] };
@@ -50,8 +52,9 @@ function active(now = Date.now()) {
   }
   return [...out.values()];
 }
-// «regreso» incluye las dos ventajas de Misiones y Duelos mientras dure.
-const has = (id) => active().some((e) => e.id === id || (e.id === 'regreso' && (id === 'missions' || id === 'duels')));
+// Eventos compuestos: incluyen las ventajas de otros mientras duren.
+const INCLUDES = { regreso: ['missions', 'duels'], nuevoano: ['shiny', 'market'] };
+const has = (id) => active().some((e) => e.id === id || (INCLUDES[e.id] || []).includes(id));
 
 // Próximo evento programado (para anunciarlo en el Vestíbulo).
 function next(now = Date.now()) {

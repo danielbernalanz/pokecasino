@@ -276,6 +276,18 @@ const FIXES = [
     },
   },
   {
+    // Evento temporal de Año Nuevo: variocolor ×2 y Mercado sin impuesto hasta el 7-01-2027 00:00 (Madrid). Una sola vez.
+    id: 'nuevoano-2027',
+    apply() {
+      const until = Date.parse('2027-01-06T23:00:00Z');
+      if (until <= Date.now()) return ['Evento caducado: no se lanza'];
+      (db.data.state.events ||= {}).nuevoano = until;
+      db.data.adminLog ||= [];
+      db.data.adminLog.push({ at: Date.now(), by: 'sistema', action: 'fix', target: 'todos', detail: `Evento Año Nuevo hasta ${new Date(until).toISOString()}` });
+      return ['Evento Año Nuevo hasta el 7-01-2027'];
+    },
+  },
+  {
     // Regreso tras la caída: 2 Huevos misteriosos a cada cuenta de jugador (no NPC) y una semana de
     // Misiones ×2 y duelos sin comisión (evento «regreso»). Se aplica una sola vez.
     id: 'regreso-2026-12-10',
