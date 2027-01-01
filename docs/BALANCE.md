@@ -1100,3 +1100,7 @@ Límites: boleto ≤ 1.000 monedas y 20 boletos por jugador y sorteo. Los sorteo
 una sola vez, y los boletos viven en `db.data.loteria` (no hace falta depósito). Distinta de la Lotería ID gratuita (`server/lottery.js`).
 
 Tests: `test/bingo-loteria.test.js` (RTP exacto, límites, pago por líneas/cifras, depósito y devolución al apagar, sin doble pago, NPC excluidos).
+
+## Evento «Cometa Milenario» (01-01-2027, server/cometa.js)
+Hitos de una sola vez por cuenta y sin repetición: 3 campanadas → 5 Tickets + título; 6 → 1.000 monedas + Dorso; 9 → 2.000 monedas + Marco; ceremonia (11 retos) → 3.000 monedas + 10 Tickets + título de deseo.
+Máximo por cuenta: 6.000 monedas y 15 Tickets Gacha, en 6 días y jugando (los retos piden jugar, no regalar). Los cosméticos son `key` (no se comercian) y `event` (no salen de Huevos). No toca RTP, XP ni rakeback.

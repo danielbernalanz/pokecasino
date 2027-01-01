@@ -98,6 +98,8 @@ for (const b of BADGES) TITLES['badge-' + b.id] = `Vencedor de ${b.leader}`;
 
 // Diplomas del Game Freak de las Pokédex regionales (regions.js).
 for (const r of require('./regions').REGIONS) TITLES[r.title] = `Diploma de ${r.name}`;
+// Evento «Cometa Milenario» (server/cometa.js): exclusivos del evento de Año Nuevo 2027.
+Object.assign(TITLES, { 'cometa-vigia': 'Vigía del Cometa', 'cometa-amistad': 'Amigo de Jirachi', 'cometa-aventura': 'Jinete del Cometa', 'cometa-fortuna': 'Nacido con Estrella' });
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -149,6 +151,7 @@ function track(user, event, data = {}) {
   p.counters[event] = (p.counters[event] || 0) + 1;
   if (event === 'win' && data.game === 'poker') p.counters.poker_win = (p.counters.poker_win || 0) + 1;
   require('./mega').onEvent(user, event, data);
+  require('./cometa').onEvent(user, event, data);
 
   // Tutorial
   const step = TUTORIAL[p.tutorial];

@@ -29,6 +29,7 @@ export const META = {
   expediciones: { t: 'Expediciones', d: 'Manda a tu equipo de paseo y vuelve con botín', art: 12, tone: 'g', ico: '🧭' },
   combates: { t: 'Combates', d: 'Combates Pokémon de verdad y Tienda de Combate', art: 448, tone: 'p', ico: '⚔️' },
   duels: { t: 'Duelos rápidos', d: 'Un Pokémon a ciegas contra otro entrenador', art: 68, tone: 'r', ico: '🥊' },
+  cometa: { t: 'Cometa Milenario', d: 'Año Nuevo: 12 campanadas y un deseo de Jirachi', art: 385, tone: 'y', ico: '🌠' },
   mega: { t: 'Evento Mega', d: 'Megapiedras y bote Mega', art: 6, tone: 'y', ico: '💠' },
   market: { t: 'Mercado', d: 'Compra y vende Pokémon y objetos', art: 53, tone: 'y', ico: '🏪' },
   trade: { t: 'Intercambio', d: 'Cambia un Pokémon con un amigo conectado', art: 63, tone: 'b', ico: '🔁' },
@@ -52,7 +53,7 @@ export const SECTIONS = [
     { name: 'Desafíos', items: ['quiz', 'loteria'] }] },
   { id: 'pokemon', label: 'Pokémon', ico: { item: 'poke-ball' }, say: { emoji: '🧑‍🔬', who: 'Prof. Oak', text: 'Aquí cuidas de tu equipo: captura, entrena y presume.' }, groups: [
     { name: 'Tu equipo', items: ['gacha', 'pc', 'pokedex', 'huerto', 'criadero'] },
-    { name: 'Aventura', items: ['captura', 'combates', 'torneos', 'raids', 'expediciones', 'duels', 'mega'] }] },
+    { name: 'Aventura', items: ['captura', 'combates', 'torneos', 'raids', 'expediciones', 'duels', 'mega', 'cometa'] }] },
   { id: 'mercado', label: 'Mercado', ico: { item: 'nugget' }, say: { mon: 352, who: 'Kecleon', text: 'Compra, vende y haz buenos negocios con otros entrenadores.' }, groups: [
     { name: 'Comercio', items: ['market', 'gts', 'trade', 'shop'] },
     { name: 'Taller', items: ['workshop'] }] },
@@ -63,7 +64,7 @@ export const HUB_IDS = SECTIONS.filter((s) => s.id !== 'lobby').map((s) => s.id)
 export const secOf = (viewId) => SECTIONS.find((s) => s.id === viewId || s.groups.some((g) => g.items.includes(viewId)));
 export const leafIds = (sec) => sec.groups.flatMap((g) => g.items);
 // ¿Aparece en los menús? (Admin solo para anfitriones; Mega solo con el evento activo.)
-export const available = (id) => (id === 'admin' ? !!(S.me && S.me.isAdmin) : id === 'mega' ? !!(S.mega && S.mega.active) : true);
+export const available = (id) => (id === 'admin' ? !!(S.me && S.me.isAdmin) : id === 'mega' ? !!(S.mega && S.mega.active) : id === 'cometa' ? !!S.me?.cometa : true);
 export const groupsOf = (sec) => sec.groups.map((g) => ({ ...g, items: g.items.filter(available) })).filter((g) => g.items.length);
 
 // ---- Visitados («¡Nuevo!») ----

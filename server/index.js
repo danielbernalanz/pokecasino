@@ -158,6 +158,7 @@ const STATIC = {
   roulette: { wheel: roulette.WHEEL, groups: roulette.GROUPS, payout: roulette.PAYOUT },
   openRegistration: config.OPEN_REGISTRATION,
   racePool: race.POOL, voltorbDivisors: voltorb.DIVISORS, voltorbCap: voltorb.SCORE_CAP,
+  cometa: require('./cometa').STATIC,
   bingo: { pay: bingo.PAY, drawn: bingo.DRAWN, balls: bingo.BALLS, priceMax: bingo.PRICE_MAX, maxCards: bingo.MAX_CARDS, lines: bingo.LINES },
   items: items.ITEMS, marketFee: market.SETUP_FEE, salesTax: market.SALES_TAX, vpPaytable: videopoker.PAYTABLE, baccaratPayout: baccarat.PAYOUT,
   plinko: { tables: plinko.TABLES, rows: plinko.ROWS }, crashGrowth: crash.GROWTH, pokerTables: holdem.TABLES, minBet: config.MIN_BET, maxBet: config.MAX_BET, maxBetByBadges: hub.MAX_BET_BY_BADGES, battleCoinsDay: require('./trainers').COINS_DAY,
@@ -729,6 +730,7 @@ io.on('connection', (socket) => {
   on('bingo:watch', (u) => bingo.watch(socket, u), { push: false });
   on('bingo:unwatch', () => bingo.unwatch(socket), { push: false });
   on('bingo:buy', bingo.buy);
+  on('cometa:despertar', require('./cometa').despertar);
   on('loteria:state', (u) => loteria.view(u), { push: false });
   on('loteria:buy', loteria.buy);
   on('poker:watch', (u, p) => holdem.watch(socket, p), { push: false });

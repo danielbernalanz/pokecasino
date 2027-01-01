@@ -201,3 +201,6 @@ Joy es aparte (+6.000 como mucho, solo con menos de 200 monedas). El techo norma
 - **Bingo**: la apuesta queda en `db.data.escrow` (`bingo:<jugador>`) hasta el pago y se devuelve si el servidor se apaga a mitad de ronda; el estado público nunca incluye los cartones de nadie.
 - **Lotería**: el número sale de una semilla secreta del servidor (nadie puede adelantarlo) y no se muestra hasta pasada la hora; los boletos se pagan una sola vez (el sorteo se borra al liquidarlo) y no se puede comprar para un sorteo ya celebrado.
 - **Retorno total**: RTP exacto 96,92 % y 97,00 % + rakeback por XP + bonus máximo < 99,6 % (`test/balance.test.js`); ambos están en `BAL.RTP` y `BAL.XP_RATE`.
+
+## Cometa Milenario (01-01-2027)
+Recompensas fijas y únicas por cuenta (hitos en `u.cometa.h`, se marcan antes de pagar), NPC excluidos. Ningún reto exige regalar, comerciar ni PvP. Marco y dorso son `key`: no se venden ni se compran. `despertar` valida el deseo con `Object.hasOwn` y es idempotente. Tests: `test/cometa.test.js`.

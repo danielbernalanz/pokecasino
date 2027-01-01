@@ -68,6 +68,9 @@ Object.assign(COSMETICS, {
 // Premio de los torneos entre amigos (tourney.js): tampoco sale de los Huevos Misteriosos.
 for (const r of require('./regions').REGIONS) COSMETICS[r.frame] = { slot: 'frame', rarity: 'E', name: `Marco Diploma ${r.name}`, sprite: 'rare-candy', event: true }; // Diploma del Game Freak (regions.js)
 COSMETICS['frame-torneo'] = { slot: 'frame', rarity: 'E', name: 'Marco Trofeo', sprite: 'rare-candy', event: true };
+// Cosméticos del Cometa Milenario (server/cometa.js): exclusivos, no salen de Huevos y no se comercian (`key`).
+COSMETICS['frame-cometa'] = { slot: 'frame', rarity: 'L', name: 'Marco Cometa Milenario', sprite: 'star-piece', event: true, key: true };
+COSMETICS['back-cometa'] = { slot: 'cardback', rarity: 'L', name: 'Dorso Cometa Milenario', pokemon: 385, event: true, key: true };
 Object.setPrototypeOf(COSMETICS, null);
 const SLOT_NAMES = { frame: 'marco', cardback: 'dorso de carta', title: 'título' };
 for (const [id, c] of Object.entries(COSMETICS)) {

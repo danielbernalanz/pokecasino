@@ -1,0 +1,15 @@
+/* El Cometa Milenario (views/cometa.js) */
+.cm-sky { background: linear-gradient(160deg, #1b2a5e, #0d1530); color: #fff; border-color: #ffc72c; }
+.cm-stars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 420px; }
+.cm-star { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid #ffffff55; font-family: var(--pixel); font-size: 20px; color: #ffffff88; }
+.cm-star.on { background: var(--gold); color: #26304a; border-color: #fff; box-shadow: 0 0 14px #ffc72cbb; }
+.cm-reto { display: flex; gap: 10px; align-items: center; }
+.cm-reto.ok { opacity: .7; }
+.cm-bar { height: 6px; background: var(--sunk); border-radius: 4px; margin-top: 4px; overflow: hidden; }
+.cm-bar i { display: block; height: 100%; background: var(--gold); }
+.cm-stage { text-align: center; align-items: center; }
+.cm-bell { font-size: 20px; padding: 18px 28px; }
+.cm-wishes { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.fr.frame-cometa { box-shadow: none; background: conic-gradient(#1b2a5e, #22d3ee, #ffc72c, #1b2a5e); padding: 3px; animation: spin 6s linear infinite; }
+.fr.frame-cometa > * { animation: spin 6s linear infinite reverse; background: var(--bg2); border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .fr.frame-cometa, .fr.frame-cometa > * { animation: none; } }

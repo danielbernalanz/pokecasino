@@ -30,7 +30,7 @@ export function bagTab() {
       const useBtn = id === 'ticket'
         ? h('a', { class: 'btn', href: '#/gacha' }, 'Usar en el Gacha')
         : it.ball ? h('a', { class: 'btn primary', href: '#/captura' }, 'Ir a Captura')
-        : it.key ? h('a', { class: 'btn primary', href: '#/raids' }, 'Teraincursiones')
+        : it.key && !it.cosmetic ? h('a', { class: 'btn primary', href: '#/raids' }, 'Teraincursiones')
         : it.teraShard ? h('a', { class: 'btn', href: '#/pc' }, 'Cambiar Teratipo (Caja PC)')
         : it.tm ? h('button', { class: 'btn primary', onclick: () => useTmDialog(id) }, 'Enseñar')
           : it.shard ? h('a', { class: 'btn', href: '#/pc' }, 'Tutor (Caja PC)')

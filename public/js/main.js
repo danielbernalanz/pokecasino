@@ -10,6 +10,7 @@ import roulette from './views/roulette.js';
 import voltorb from './views/voltorb.js';
 import race from './views/race.js';
 import bingo from './views/bingo.js';
+import cometa from './views/cometa.js';
 import loteria from './views/loteria.js';
 import duels from './views/duels.js';
 import battle from './views/battle.js';
@@ -49,7 +50,7 @@ import { buildSidebar, buildTabbar, markNav, refreshNew, markVisited, resetVisit
 installEmoji(); // emojis genéricos → iconos de Pokémon (pkicons.js)
 
 duels.title = 'Duelos rápidos'; // los duelos de siempre (1 Pokémon a ciegas) pasan a llamarse así junto a los nuevos Combates
-const VIEWS = [lobby, news, trainer, poker, crash, race, bingo, loteria, duels, battle, blackjack, videopoker, baccarat, roulette, slots, plinko, mines, voltorb, quiz, gacha, pokedex, pc, huerto, expediciones, captura, raids, criadero, shop, bag, workshop, megaView, market, gts, trade, torneos, ranking, admin, ...hubs];
+const VIEWS = [lobby, news, trainer, poker, crash, race, bingo, loteria, cometa, duels, battle, blackjack, videopoker, baccarat, roulette, slots, plinko, mines, voltorb, quiz, gacha, pokedex, pc, huerto, expediciones, captura, raids, criadero, shop, bag, workshop, megaView, market, gts, trade, torneos, ranking, admin, ...hubs];
 
 // ---------- Autenticación ----------
 let mode = 'login';
