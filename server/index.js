@@ -1,4 +1,6 @@
 'use strict';
+// En Render (pone RENDER=true) no se arranca el casino: solo se redirige al VPS.
+if (process.env.RENDER) { require('./redirect').start(); return; }
 const http = require('http');
 const path = require('path');
 const crypto = require('crypto');
