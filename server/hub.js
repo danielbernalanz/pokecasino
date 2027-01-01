@@ -8,7 +8,7 @@ const BAL = require('./balance');
 const GAME_NAMES = {
   slots: 'Pika-Slots', roulette: 'la Ruleta de Tipos', voltorb: 'Voltorb Flip', race: 'la Gran Carrera', duel: 'un duelo',
   blackjack: 'Blackjack', videopoker: 'Video Póker', baccarat: 'Baccarat', plinko: 'Plinko', mines: 'Minas Geodude', quiz: 'el Desafío Pokémon',
-  crash: 'Crash', poker: "Texas Hold'em", mega: 'la Máquina Mega',
+  crash: 'Crash', poker: "Texas Hold'em", mega: 'la Máquina Mega', bingo: 'el Bingo', loteria: 'la Lotería Pokémon',
 };
 
 // Las medallas suben el límite de apuesta: los novatos no pueden arruinarse de golpe.
@@ -26,6 +26,8 @@ const setIO = (server) => { io = server; };
 const emitUser = (userId, ev, payload) => io && io.to('u:' + userId).emit(ev, payload);
 const broadcast = (ev, payload) => io && io.emit(ev, payload);
 const emitRoom = (room, ev, payload) => io && io.to(room).emit(ev, payload);
+// Cuántos sockets hay ahora mismo en una sala (0 si el servidor de sockets aún no existe, p. ej. en las pruebas).
+const roomSize = (room) => (io && io.sockets.adapter.rooms.get(room) ? io.sockets.adapter.rooms.get(room).size : 0);
 
 function feed(kind, text, extra = {}) {
   const item = { kind, text, at: Date.now(), ...extra };
@@ -120,7 +122,7 @@ function history(user) {
 }
 const GAME_LABELS = {
   slots: 'Pika-Slots', roulette: 'Ruleta', voltorb: 'Voltorb Flip', race: 'Carrera', duel: 'Duelos', blackjack: 'Blackjack',
-  videopoker: 'Video Póker', baccarat: 'Baccarat', plinko: 'Plinko', mines: 'Minas', quiz: 'Desafío', crash: 'Crash', poker: "Hold'em", mega: 'Máquina Mega',
+  videopoker: 'Video Póker', baccarat: 'Baccarat', plinko: 'Plinko', mines: 'Minas', quiz: 'Desafío', crash: 'Crash', poker: "Hold'em", mega: 'Máquina Mega', bingo: 'Bingo', loteria: 'Lotería',
 };
 
 // ---- Nivel de entrenador ----
@@ -288,4 +290,4 @@ const lockedView = (u) => require('./locked').view(u) || { box: {}, prog: null }
 
 const pushMe = (u) => { if (u.npc) return; daySnap(u); emitUser(u.id, 'me', privateUser(u)); };
 
-module.exports = { bonusDayOf, lockedCoins, ledger, gameStat, history, econDay, econActive, daySnap, GAME_LABELS, dayKey, MAX_BET_BY_BADGES, looks, GAME_NAMES, maxBetFor, track, setIO, emitUser, emitRoom, broadcast, feed, addXp, takeBet, pay, buddyBonus, publicUser, privateUser, pushMe, validAmount };
+module.exports = { bonusDayOf, lockedCoins, ledger, gameStat, history, econDay, econActive, daySnap, GAME_LABELS, dayKey, MAX_BET_BY_BADGES, looks, GAME_NAMES, maxBetFor, track, setIO, emitUser, emitRoom, roomSize, broadcast, feed, addXp, takeBet, pay, buddyBonus, publicUser, privateUser, pushMe, validAmount };

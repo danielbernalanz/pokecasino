@@ -193,3 +193,11 @@ Joy es aparte (+6.000 como mucho, solo con menos de 200 monedas). El techo norma
 - **Sin nuevas fuentes de valor**: el registro no da monedas ni objetos; solo cuenta para Pokédex, colecciones y diplomas (cosméticos y +1 % por colección, con los mismos topes). «¡Nuevo!» y el Caramelo Exp. S de la primera vez se dan **una sola vez por especie y cuenta** (antes se repetían al volver a obtener una especie que habías regalado o transferido).
 - **Evolución sin copia gratis** y último ejemplar transferible: no se crean ejemplares de la nada (ver `docs/BALANCE.md`, «Registro permanente de la Pokédex y evolución»).
 - **Evolución automática por intercambio:** solo hay oferta (`u.tradeEvo`) tras un intercambio real de la GTS o directo, que ya tienen los topes de nivel, antigüedad, 5 al día y Pokémon recibidos; el servidor re-valida la oferta al aceptarla y el cliente no puede forzarla. Los objetos de evolución equipados se gastan al evolucionar. Shedinja (Nincada → Ninjask) gasta una Poké Ball y tiene valor menor que ella (ver `docs/BALANCE.md`).
+
+## Bingo y Lotería Pokémon (01-01-2027)
+
+- **Contra la casa, sin bote entre jugadores**: ni el bingo ni la lotería mueven monedas de una cuenta a otra, así que las cuentas gemelas no tienen nada que ganar (solo pierden la ventaja de la casa). No hacen falta las comprobaciones de `transfer.canBet` de los duelos.
+- **Topes por jugador**: bingo ≤ 12 cartones y 50.000 monedas por ronda (cartón ≤ 1.000); lotería ≤ 20 boletos por sorteo (boleto ≤ 1.000). Los NPC no juegan.
+- **Bingo**: la apuesta queda en `db.data.escrow` (`bingo:<jugador>`) hasta el pago y se devuelve si el servidor se apaga a mitad de ronda; el estado público nunca incluye los cartones de nadie.
+- **Lotería**: el número sale de una semilla secreta del servidor (nadie puede adelantarlo) y no se muestra hasta pasada la hora; los boletos se pagan una sola vez (el sorteo se borra al liquidarlo) y no se puede comprar para un sorteo ya celebrado.
+- **Retorno total**: RTP exacto 96,92 % y 97,00 % + rakeback por XP + bonus máximo < 99,6 % (`test/balance.test.js`); ambos están en `BAL.RTP` y `BAL.XP_RATE`.

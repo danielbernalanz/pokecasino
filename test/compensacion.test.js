@@ -37,8 +37,9 @@ test('la compensación da 10 Tickets a cada jugador, respeta los que ya tenía y
 
 test('el aviso de novedades de la compensación existe y es genérico', () => {
   const log = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'changelog.json'), 'utf8'));
-  assert.strictEqual(log[0].version, '2026.12.02-a');
-  const text = log[0].items.join(' ');
+  const entry = log.find((e) => e.version === '2026.12.02-a');
+  assert.ok(entry, 'el aviso sigue en las novedades');
+  const text = entry.items.join(' ');
   assert.ok(/10 Tickets Gacha/.test(text));
   assert.ok(!/render|ancho de banda|bandwidth/i.test(text), 'no detalla la causa');
 });

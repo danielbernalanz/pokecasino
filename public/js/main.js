@@ -9,6 +9,8 @@ import slots from './views/slots.js';
 import roulette from './views/roulette.js';
 import voltorb from './views/voltorb.js';
 import race from './views/race.js';
+import bingo from './views/bingo.js';
+import loteria from './views/loteria.js';
 import duels from './views/duels.js';
 import battle from './views/battle.js';
 import gacha from './views/gacha.js';
@@ -47,7 +49,7 @@ import { buildSidebar, buildTabbar, markNav, refreshNew, markVisited, resetVisit
 installEmoji(); // emojis genéricos → iconos de Pokémon (pkicons.js)
 
 duels.title = 'Duelos rápidos'; // los duelos de siempre (1 Pokémon a ciegas) pasan a llamarse así junto a los nuevos Combates
-const VIEWS = [lobby, news, trainer, poker, crash, race, duels, battle, blackjack, videopoker, baccarat, roulette, slots, plinko, mines, voltorb, quiz, gacha, pokedex, pc, huerto, expediciones, captura, raids, criadero, shop, bag, workshop, megaView, market, gts, trade, torneos, ranking, admin, ...hubs];
+const VIEWS = [lobby, news, trainer, poker, crash, race, bingo, loteria, duels, battle, blackjack, videopoker, baccarat, roulette, slots, plinko, mines, voltorb, quiz, gacha, pokedex, pc, huerto, expediciones, captura, raids, criadero, shop, bag, workshop, megaView, market, gts, trade, torneos, ranking, admin, ...hubs];
 
 // ---------- Autenticación ----------
 let mode = 'login';
@@ -354,6 +356,9 @@ function connect() {
   socket.on('jackpot', (j) => { S.jackpot = j; $('#jackpot').textContent = fmt(j); bus.emit('jackpot', j); });
   socket.on('race:state', (r) => { if (S.race && r.round !== S.race.round) S.raceBets = []; S.race = r; bus.emit('race', r); });
   socket.on('race:payout', (p) => bus.emit('race:payout', p));
+  socket.on('bingo:state', (s) => bus.emit('bingo', s));
+  socket.on('bingo:payout', (p) => bus.emit('bingo:payout', p));
+  socket.on('loteria:result', (r) => bus.emit('loteria:result', r));
   socket.on('duel:list', (l) => { S.duels = l; bus.emit('duels', l); });
   for (const ev of ['battle:start', 'battle:event', 'battle:end', 'battle:list', 'battle:queue', 'battle:ping', 'battle:queue:end']) socket.on(ev, (p) => bus.emit(ev, p));
   socket.on('duel:result', (r) => {

@@ -19,6 +19,8 @@ const RTP = {
   videopoker: 0.9954, // Jacks or Better 9/6 con juego óptimo
   blackjack: 0.997, // estrategia básica, 6 barajas, se planta en 17, 3:2, doblar tras dividir, re-dividir hasta 4 manos (Ases incluidos): ventaja ≈ 0,32 %
   baccarat: 0.9895, // Banca (1,95): 98,94 % exacto; Punto 98,76 %
+  bingo: 0.97, // cartón 5×5, 40 bolas de 75, premio fijo por líneas completas: RTP exacto 96,92 % (games/bingo.js, lineDist)
+  loteria: 0.97, // boleto de 4 cifras, premio por cifras finales coincidentes: RTP exacto 97,00 % (games/loteria.js)
   race: 0.957, // cuotas = 0,957 / probabilidad
   duel: 0.95, // comisión del 5 % del bote (entre jugadores: no se toca)
 };
@@ -35,6 +37,7 @@ const XP_MAX_RATE = 0.1;
 const XP_RATE = {
   slots: 0.06, roulette: 0.1, plinko: 0.06, mines: 0.075, quiz: 0.075, crash: 0.075, voltorb: 0.1,
   videopoker: 0.0115, blackjack: 0.0075, baccarat: 0.02675, race: 0.1, duel: 0.1,
+  bingo: 0.06, loteria: 0.06, // juegos nuevos: con 0,06 el RTP 97 % deja ≥ 0,3 puntos de margen (ver minEdge)
 };
 const xpRate = (game) => (game ? (XP_RATE[game] ?? XP_MAX_RATE) : XP_MAX_RATE);
 // XP «fija» (duelos…) que no depende de lo apostado: tope diario para que no se pueda cultivar con cuentas gemelas.

@@ -1,5 +1,15 @@
 [
   {
+    "version": "2027.01.01-a",
+    "date": "2027-01-01",
+    "title": "Bingo y Lotería Pokémon",
+    "items": [
+      "🎱 Bingo Pokémon (Casino → Multijugador): rondas en directo con otros entrenadores. Compra cartones de 5×5 (cada número es el Pokémon de ese nº de la Pokédex), salen 40 bolas y cobras según las líneas que completes: desde ×1 con una línea hasta ×15.000 con el cartón lleno. Devuelve de media el 96,9 %.",
+      "🎟️ Lotería Pokémon (Casino → Desafíos): compra boletos de 4 cifras (los eliges tú o al azar) para el sorteo diario. Cuantas más cifras finales coincidan, más pagas: ×5, ×30, ×200 y ×700. El premio se ingresa solo al pasar la hora del sorteo, aunque no estés conectado. Devuelve de media el 97 %.",
+      "La Lotería ID gratuita de siempre (Mi entrenador) sigue igual."
+    ]
+  },
+  {
     "version": "2026.12.10-a",
     "date": "2026-12-10",
     "title": "Semana de regreso y un huevo de regalo",

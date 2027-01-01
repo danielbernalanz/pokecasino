@@ -1,0 +1,30 @@
+/* Bingo Pokémon y Lotería Pokémon (ver views/bingo.js y views/loteria.js) */
+.bingo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 16px; align-items: start; }
+.bingo-machine { align-items: center; text-align: center; }
+.bingo-ball { min-height: 72px; display: flex; align-items: center; justify-content: center; }
+.ball-main { display: flex; align-items: center; gap: 12px; background: var(--panel2); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 22px 6px 10px; box-shadow: var(--card-sh); }
+.ball-main img { width: 64px; height: 64px; image-rendering: pixelated; }
+.ball-main b { font-family: var(--pixel); font-size: 28px; }
+.ball-main.pop { animation: bingo-pop .35s ease-out; }
+@keyframes bingo-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.bingo-history { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-height: 28px; }
+.bingo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.bingo-card { padding: 10px; }
+.bingo-card.won { border-color: var(--gold); box-shadow: 0 0 18px #ffcb0566; }
+.bingo-letters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; font-family: var(--pixel); font-size: 20px; color: var(--red); margin-bottom: 4px; }
+.bingo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.bcell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--panel-in); border: 2px solid var(--line); border-radius: 8px; overflow: hidden; }
+.bcell img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; opacity: .9; }
+.bcell .bnum { position: absolute; right: 2px; bottom: 0; font-size: 10px; font-weight: 800; color: var(--muted); text-shadow: 0 0 3px var(--panel-in); }
+.bcell.free { font-size: 22px; color: var(--gold-ink); }
+.bcell.on { background: var(--gold); border-color: var(--ink); }
+.bcell.on .bnum { color: #26304a; text-shadow: none; }
+.bcell.line { box-shadow: inset 0 0 0 3px var(--red); }
+.bingo-foot { margin-top: 6px; text-align: center; }
+.bingo-pay { margin: 6px 0 0; padding-left: 18px; columns: 2; }
+.lot-input { width: 110px; text-align: center; letter-spacing: .3em; font-family: var(--pixel); font-size: 22px; }
+.lot-tickets { display: flex; flex-wrap: wrap; gap: 8px; }
+.lot-ticket { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--panel2); border: 2px dashed var(--ink); border-radius: 10px; padding: 6px 8px; }
+@media (max-width: 900px) { .bingo-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .bingo-cards { grid-template-columns: minmax(0, 1fr); } .bingo-pay { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .ball-main.pop { animation: none; } }

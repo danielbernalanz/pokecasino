@@ -41,6 +41,8 @@ const plinko = require('./games/plinko');
 const mines = require('./games/mines');
 const quiz = require('./games/quiz');
 const crash = require('./games/crash');
+const bingo = require('./games/bingo');
+const loteria = require('./games/loteria');
 const holdem = require('./games/holdem');
 const npc = require('./npc');
 const BAL = require('./balance');
@@ -156,6 +158,7 @@ const STATIC = {
   roulette: { wheel: roulette.WHEEL, groups: roulette.GROUPS, payout: roulette.PAYOUT },
   openRegistration: config.OPEN_REGISTRATION,
   racePool: race.POOL, voltorbDivisors: voltorb.DIVISORS, voltorbCap: voltorb.SCORE_CAP,
+  bingo: { pay: bingo.PAY, drawn: bingo.DRAWN, balls: bingo.BALLS, priceMax: bingo.PRICE_MAX, maxCards: bingo.MAX_CARDS, lines: bingo.LINES },
   items: items.ITEMS, marketFee: market.SETUP_FEE, salesTax: market.SALES_TAX, vpPaytable: videopoker.PAYTABLE, baccaratPayout: baccarat.PAYOUT,
   plinko: { tables: plinko.TABLES, rows: plinko.ROWS }, crashGrowth: crash.GROWTH, pokerTables: holdem.TABLES, minBet: config.MIN_BET, maxBet: config.MAX_BET, maxBetByBadges: hub.MAX_BET_BY_BADGES, battleCoinsDay: require('./trainers').COINS_DAY,
   bondTiers: bond.tiersView(), bondMoves: Object.keys(bond.BOND_MOVES),
@@ -723,6 +726,11 @@ io.on('connection', (socket) => {
   if (process.env.NODE_ENV === 'test') on('quiz:peek', quiz.peek, { push: false }); // solo para pruebas automáticas
   on('crash:bet', crash.bet);
   on('crash:cashout', crash.cashout);
+  on('bingo:watch', (u) => bingo.watch(socket, u), { push: false });
+  on('bingo:unwatch', () => bingo.unwatch(socket), { push: false });
+  on('bingo:buy', bingo.buy);
+  on('loteria:state', (u) => loteria.view(u), { push: false });
+  on('loteria:buy', loteria.buy);
   on('poker:watch', (u, p) => holdem.watch(socket, p), { push: false });
   on('poker:sit', holdem.sit);
   on('poker:stand', holdem.stand);
@@ -789,6 +797,7 @@ async function shutdown() {
   duel.refundAll();
   showdown.refundAll();
   crash.refundAll();
+  bingo.refundAll();
   holdem.refundAll();
   await db.flushAll().catch((e) => console.error(e));
   await db.release();
@@ -816,6 +825,7 @@ db.init().then(() => {
   checkEvents();
   race.start();
   crash.start();
+  loteria.start();
   mega.start();
   require('./league').start(); // cierra la temporada si cambió el mes mientras el casino estaba apagado
   require('./raid').begin(); // Teraincursiones en curso: amplía plazos y arranca el temporizador

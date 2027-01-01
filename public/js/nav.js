@@ -16,6 +16,8 @@ export const META = {
   poker: { t: "Texas Hold'em", d: 'Póker con tus amigos en directo', art: 94, tone: 'b', ico: '♠️' },
   crash: { t: 'Crash Rocket', d: 'Retírate antes de que el Team Rocket despegue', art: 109, tone: 'b', ico: '🚀' },
   race: { t: 'Gran Carrera', d: 'Apuesta por tu Pokémon en directo', art: 78, tone: 'b', ico: '🏁' },
+  bingo: { t: 'Bingo Pokémon', d: 'Cartones y bolas en directo con otros entrenadores', art: 39, tone: 'b', ico: '🎱' },
+  loteria: { t: 'Lotería Pokémon', d: 'Boletos de 4 cifras y sorteo diario', art: 52, tone: 'y', ico: '🎟️' },
   quiz: { t: 'Desafío Pokémon', d: '¿Quién es ese Pokémon? Acierta y retírate', art: 201, tone: 'y', ico: '❓' },
   gacha: { t: 'Poké Gacha', d: 'Banners legendarios, variocolores y Gacha MT', art: 150, tone: 'p', ico: '🎁' },
   pc: { t: 'Caja PC', d: 'Tus Pokémon, en cajas como en los juegos', art: 137, tone: 'b', ico: '🖥️' },
@@ -46,8 +48,8 @@ export const SECTIONS = [
   { id: 'casino', label: 'Casino', ico: { item: 'amulet-coin' }, say: { mon: 52, who: 'Meowth', text: '¡Miau! Pasen y vean: mesas, máquinas y mucho más.' }, groups: [
     { name: 'Mesas', items: ['blackjack', 'videopoker', 'baccarat', 'roulette'] },
     { name: 'Máquinas', items: ['slots', 'plinko', 'mines', 'voltorb'] },
-    { name: 'Multijugador', items: ['poker', 'crash', 'race'] },
-    { name: 'Desafíos', items: ['quiz'] }] },
+    { name: 'Multijugador', items: ['poker', 'crash', 'race', 'bingo'] },
+    { name: 'Desafíos', items: ['quiz', 'loteria'] }] },
   { id: 'pokemon', label: 'Pokémon', ico: { item: 'poke-ball' }, say: { emoji: '🧑‍🔬', who: 'Prof. Oak', text: 'Aquí cuidas de tu equipo: captura, entrena y presume.' }, groups: [
     { name: 'Tu equipo', items: ['gacha', 'pc', 'pokedex', 'huerto', 'criadero'] },
     { name: 'Aventura', items: ['captura', 'combates', 'torneos', 'raids', 'expediciones', 'duels', 'mega'] }] },

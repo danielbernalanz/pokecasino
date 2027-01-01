@@ -5,7 +5,7 @@ const hub = require('./hub');
 const { shuffle } = require('./rng');
 
 const TABLE_GAMES = ['blackjack', 'videopoker', 'baccarat', 'roulette'];
-const MULTI_GAMES = ['race', 'crash', 'poker', 'duel'];
+const MULTI_GAMES = ['race', 'crash', 'poker', 'duel', 'bingo'];
 const isMarket = (e) => e === 'market_list' || e === 'market_buy' || e === 'market_sell';
 
 // ---- Ruta del Entrenador: de recién llegado a su primera medalla ----

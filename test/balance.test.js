@@ -55,7 +55,8 @@ test('retorno total máximo por juego (RTP + rakeback + bonus + otras) < 100 % c
   // XP por moneda que daba cada juego antes de desacoplarla de la ventaja: min(0,1; 2,5 × ventaja) con el RTP de entonces.
   const OLD_RTP = { slots: 0.976, roulette: 18 / 19, plinko: 0.976, mines: 0.97, quiz: 0.97, crash: 0.97, voltorb: 0.95, videopoker: 0.9954, blackjack: 0.997, baccarat: 0.9893, race: 0.9, duel: 0.95 };
   for (const g of Object.keys(BAL.RTP)) {
-    const oldXp = Math.min(0.1, 2.5 * (1 - OLD_RTP[g]));
+    // Los juegos nuevos (sin RTP antiguo) no tienen una XP previa que conservar.
+    const oldXp = OLD_RTP[g] === undefined ? 0 : Math.min(0.1, 2.5 * (1 - OLD_RTP[g]));
     assert.ok(BAL.xpRate(g) >= oldXp - 1e-9, `${g}: la XP por moneda no puede bajar (${BAL.xpRate(g)} < ${oldXp})`);
     if (g === 'duel') continue;
     const margin = 1 - BAL.returnMax(g);

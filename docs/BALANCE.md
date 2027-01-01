@@ -1067,6 +1067,8 @@ no hace subir de nivel más despacio.
 | Blackjack (re-división, Ases incluidos) | 99,7 % | 99,98 % | 0,0075 |
 | Baccarat | 98,95 % (sin cambios) | 99,94 % | 0,02675 |
 | Gran Carrera | 95,7 % (cuotas 0,957 / probabilidad; antes 0,9) | 99,63 % | 0,1 |
+| Bingo Pokémon *(01-01-2027, nuevo)* | 96,92 % exacto (cota 97 %) | 99,59 % | 0,06 |
+| Lotería Pokémon *(01-01-2027, nuevo)* | 97,00 % exacto (cota 97 %) | 99,59 % | 0,06 |
 
 Duelos, PvP, Hold'em y torneos no son contra la casa (comisión entre jugadores): no se tocan.
 
@@ -1076,3 +1078,25 @@ todos los días, mejor estrategia del repositorio). Con 4 × 8.000 partidas por 
 de su error estadístico alrededor de un retorno < 100 % (Ruleta y Baccarat salieron +0,5 % ± 1 %, compatibles con el
 máximo teórico de 99,67 % y 99,94 %). Margen más fino: Blackjack (0,02 %) y Video Póker (0,03 %): si se añade
 cualquier devolución nueva ligada a lo apostado, hay que revisarlos primero.
+
+## Bingo y Lotería Pokémon (01-01-2027)
+
+Dos juegos nuevos **contra la casa con premio fijo** (no hay bote repartido entre jugadores: no sirven para pasarse monedas entre cuentas).
+Ambos cumplen la política de «máxima ventaja para el jugador»: RTP + devolución por XP + bonus máximo < 100 % − 0,3 puntos
+(`returnMax(g) = 99,59 %`, margen 0,41) con `XP_RATE = 0,06`, el mismo que Pika-Slots y Plinko (`test/balance.test.js` recorre ambos juegos).
+
+### Bingo (`server/games/bingo.js`)
+Cartón 5×5 de bingo clásico (centro gratis), rondas compartidas en la sala, 40 bolas de 75 (cada número es el Pokémon de ese nº de la Pokédex).
+Premio = precio del cartón × `PAY[líneas completas]` con `PAY = [0, 1, 3, 8, 20, 75, 150, 400, 1.500, 5.000, 15.000, —, 15.000]` (12 líneas: 5 filas, 5 columnas y 2 diagonales).
+**RTP exacto 96,92 %**: con k casillas acertadas de las 24 (hipergeométrica con 40 bolas) el conjunto acertado es un subconjunto uniforme de tamaño k, y `lineDist()`
+recorre los 2²⁴ subconjuntos y cuenta sus líneas. Probabilidades: 0 líneas 55,44 % · 1: 31,92 % · 2: 9,89 % · 3: 2,24 % · 4: 0,43 % · 5: 0,074 % · 6: 0,012 % (11 líneas es imposible; cartón lleno ≈ 2,4·10⁻⁹).
+Los cartones de una ronda comparten bolas (están correlacionados) pero la esperanza por cartón no depende de ello.
+Límites: cartón ≤ 1.000 monedas, 12 cartones y 50.000 monedas por jugador y ronda. Solo hay rondas con alguien en la sala (sin tráfico ni actividad en reposo) y la secuencia se envía una vez.
+
+### Lotería Pokémon (`server/games/loteria.js`)
+Boleto de 4 cifras, un sorteo al día a las 19:00 UTC, número = sha256(semilla secreta + fecha) mod 10⁴. Premio por cifras finales contiguas que coinciden:
+1 cifra ×5 (9 %) · 2 ×30 (0,9 %) · 3 ×200 (0,09 %) · 4 ×700 (0,01 %). **RTP exacto 97,00 %** (`rtp()` recorre los 10.000 boletos).
+Límites: boleto ≤ 1.000 monedas y 20 boletos por jugador y sorteo. Los sorteos se liquidan al arrancar, cada minuto y al consultar (no dependen de un temporizador: el servidor gratuito se duerme),
+una sola vez, y los boletos viven en `db.data.loteria` (no hace falta depósito). Distinta de la Lotería ID gratuita (`server/lottery.js`).
+
+Tests: `test/bingo-loteria.test.js` (RTP exacto, límites, pago por líneas/cifras, depósito y devolución al apagar, sin doble pago, NPC excluidos).
